@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#151024" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="CCU Lines" />
+    <script>
+      (function () {
+        var stored = null
+        try { stored = localStorage.getItem('ccu-line-change-theme') } catch (e) {}
+        var map = { vice: 'jazz', clinical: 'jazz', mono: 'midnight', bw: 'midnight', dark: 'midnight', hyperfocus: 'eink', sensory: 'espresso-coral', 'low-sensory': 'espresso-coral', lowSensory: 'espresso-coral', 'espresso-cobalt': 'espresso-coral' }
+        var known = { jazz: 1, midnight: 1, racing: 1, marsden: 1, contrast: 1, eink: 1, 'espresso-coral': 1 }
+        var theme = known[stored] ? stored : (map[stored] || 'jazz')
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
+    <meta name="description" content="Bedside schedule for Critical Care Unit equipment and line changes, calculated from a chosen date and time." />
+    <title>CCU line change schedule</title>
+    <script type="module" crossorigin src="./assets/index-CAvkPq5N.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CBRF-cZz.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

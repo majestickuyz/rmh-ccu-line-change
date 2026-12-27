@@ -1,0 +1,53 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Stage site and decode PNG icons
+        run: |
+          set -euo pipefail
+          mkdir -p _site/assets _site/icons
+          cp index.html manifest.webmanifest sw.js .nojekyll _site/
+          cp assets/index-CAvkPq5N.js assets/index-CBRF-cZz.css _site/assets/
+          cp icons/icon.svg _site/icons/
+          for f in apple-touch-icon icon-192 icon-512 icon-maskable-512; do
+            base64 -d "icons/${f}.png.b64" > "_site/icons/${f}.png"
+            python3 -c "import sys; b=open(sys.argv[1],'rb').read(8); assert b==b'\x89PNG\r\n\x1a\n', (sys.argv[1], b)" "_site/icons/${f}.png"
+          done
+          sha256sum _site/icons/*.png
+          find _site -type f | sort
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
