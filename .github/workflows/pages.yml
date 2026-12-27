@@ -34,7 +34,7 @@ jobs:
           set -euo pipefail
           mkdir -p _site/assets _site/icons
           cp index.html manifest.webmanifest sw.js .nojekyll _site/
-          cp assets/index-CAvkPq5N.js assets/index-CBRF-cZz.css _site/assets/
+          cp assets/* _site/assets/
           cp icons/icon.svg _site/icons/
           for f in apple-touch-icon icon-192 icon-512 icon-maskable-512; do
             base64 -d "icons/${f}.png.b64" > "_site/icons/${f}.png"
