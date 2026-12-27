@@ -1,8 +1,8 @@
-const CACHE_NAME = 'ccu-line-change-v10-0aa1c1317e'
+const CACHE_NAME = 'ccu-line-change-v11-c5acfe13a8'
 const PRECACHE_URLS = [
   "./",
-  "./assets/index-D49rC8dm.js",
-  "./assets/index-S-rp4F_7.css",
+  "./assets/index-CCeOXZZE.css",
+  "./assets/index-dCXhpTtO.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

@@ -19,12 +19,18 @@
         var known = { jazz: 1, midnight: 1, racing: 1, marsden: 1, contrast: 1, eink: 1, 'espresso-coral': 1 }
         var theme = known[stored] ? stored : (map[stored] || 'jazz')
         document.documentElement.dataset.theme = theme
+        var storedLayout = null
+        try { storedLayout = localStorage.getItem('ccu-line-change-layout') } catch (e) {}
+        var layout = storedLayout === 'mobile' || storedLayout === 'desktop'
+          ? storedLayout
+          : (window.innerWidth >= 900 ? 'desktop' : 'mobile')
+        document.documentElement.dataset.layout = layout
       })()
     </script>
     <meta name="description" content="Bedside schedule for Critical Care Unit equipment and line changes, calculated from a chosen date and time." />
     <title>CCU line change schedule</title>
-    <script type="module" crossorigin src="./assets/index-D49rC8dm.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-S-rp4F_7.css">
+    <script type="module" crossorigin src="./assets/index-dCXhpTtO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CCeOXZZE.css">
   </head>
   <body>
     <div id="root"></div>
